@@ -4,7 +4,7 @@ Book Shelf is a sleek, modern web application for managing a personal or small l
 
 ---
 
-### ## ✨ Features
+###  ✨ Features
 
 -   **Dashboard View:** A responsive, grid-based view of all books in the collection.
 -   **Library Statistics:** At-a-glance stats for total, available, and borrowed books.
@@ -15,7 +15,7 @@ Book Shelf is a sleek, modern web application for managing a personal or small l
 
 ---
 
-### ## 🛠️ Tech Stack
+###  🛠️ Tech Stack
 
 -   **Backend:** Python, Flask
 -   **Database:** SQLite
@@ -24,7 +24,7 @@ Book Shelf is a sleek, modern web application for managing a personal or small l
 
 ---
 
-### ## 📂 Project Structure
+###  📂 Project Structure
 
 library_app/
 ├── app.py              # Main Flask application logic
@@ -38,16 +38,16 @@ library_app/
 
 ---
 
-### ## 🚀 Getting Started
+###  🚀 Getting Started
 
 Follow these instructions to get a local copy of the project up and running.
 
-#### ### Prerequisites
+####  Prerequisites
 
 -   Python 3.x
 -   `pip` package manager
 
-#### ### Installation & Setup
+####  Installation & Setup
 
 1.  **Clone the repository** (or download the source code):
     ```sh
