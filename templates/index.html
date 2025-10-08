@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Shelf</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📖 Book Shelf</h1>
+            <div class="controls">
+                <form action="{{ url_for('add_book') }}" method="post" class="add-form">
+                    <input type="text" name="title" placeholder="New Book Title" required>
+                    <input type="text" name="author" placeholder="Author" required>
+                    <button type="submit" class="btn btn-primary">+ Add Book</button>
+                </form>
+                <form action="{{ url_for('index') }}" method="get" class="search-form">
+                    <input type="text" name="query" placeholder="Search collection..." value="{{ request.args.get('query', '') }}">
+                    <button type="submit" class="btn">Search</button>
+                </form>
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}<span>{{ message }}</span>{% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number">{{ stats.total }}</span>
+                <span class="stat-label">Total Books</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number available">{{ stats.available }}</span>
+                <span class="stat-label">Available</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number borrowed">{{ stats.borrowed }}</span>
+                <span class="stat-label">Borrowed</span>
+            </div>
+        </section>
+
+        <h2>Your Collection</h2>
+        <div class="book-grid">
+            {% for book in books %}
+            <div class="book-card">
+                <div class="card-content">
+                    <h3 class="book-title">{{ book.title }}</h3>
+                    <p class="book-author">{{ book.author }}</p>
+                    <span class="status {{ 'available' if book.status == 'Available' else 'borrowed' }}">
+                        {{ book.status }}
+                    </span>
+                </div>
+                <div class="card-actions">
+                    {% if book.status == 'Available' %}
+                    <form action="{{ url_for('borrow_book', book_id=book.id) }}" method="post">
+                        <button type="submit" class="btn btn-warning">Borrow</button>
+                    </form>
+                    {% else %}
+                    <form action="{{ url_for('return_book', book_id=book.id) }}" method="post">
+                        <button type="submit" class="btn btn-success">Return</button>
+                    </form>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('edit_book', book_id=book.id) }}" class="btn btn-secondary">Edit</a>
+                    
+                    <form action="{{ url_for('delete_book', book_id=book.id) }}" method="post" onsubmit="return confirm('Delete this book permanently?');">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <p class="no-books">No books found. Try a different search or add a new book.</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

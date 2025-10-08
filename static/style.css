@@ -1,0 +1,155 @@
+:root {
+    --bg-color: #1A202C; /* Dark Slate Blue */
+    --card-color: #2D3748; /* Lighter Slate Blue */
+    --border-color: #4A5568;
+    --font-color: #F7FAFC; /* Off-white */
+    --font-color-secondary: #A0AEC0; /* Gray */
+    --primary-color: #6366F1; /* Vibrant Indigo */
+    --primary-hover: #4F46E5;
+    --secondary-color: #718096;
+    --success-color: #38A169;
+    --warning-color: #D69E2E;
+    --danger-color: #E53E3E;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 2rem;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Header & Controls --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--font-color);
+    margin: 0;
+}
+
+.controls { display: flex; gap: 1rem; flex-wrap: wrap; }
+.add-form, .search-form { display: flex; gap: 0.5rem; }
+
+input[type="text"] {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    color: var(--font-color);
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.btn-success { background-color: var(--success-color); color: white; }
+.btn-warning { background-color: var(--warning-color); color: white; }
+.btn-danger { background-color: var(--danger-color); color: white; }
+
+/* --- Stats & Flash Messages --- */
+.stats-container { display: flex; gap: 1.5rem; margin-bottom: 3rem; }
+.stat-card { background-color: var(--card-color); padding: 1.5rem; border-radius: 8px; flex-grow: 1; text-align: center; }
+.stat-number { font-size: 2.5rem; font-weight: 700; display: block; }
+.stat-label { color: var(--font-color-secondary); }
+.flash-messages { padding: 1rem; background-color: #2D3748; border-left: 4px solid var(--primary-color); margin-bottom: 2rem; border-radius: 4px; }
+
+/* --- Book Grid & Cards --- */
+h2 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.book-card {
+    background-color: var(--card-color);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--border-color);
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.card-content { padding: 1.5rem; }
+.book-title { font-size: 1.2rem; font-weight: 500; margin: 0 0 0.25rem 0; color: var(--font-color); }
+.book-author { color: var(--font-color-secondary); margin: 0 0 1rem 0; font-size: 0.9rem; }
+.status { font-size: 0.8rem; font-weight: 500; padding: 0.25rem 0.75rem; border-radius: 20px; }
+.available { background-color: var(--success-color); color: white; }
+.borrowed { background-color: var(--warning-color); color: white; }
+
+.card-actions {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26, 32, 44, 1), rgba(26, 32, 44, 0.8));
+    padding: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.book-card:hover .card-actions {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.no-books { color: var(--font-color-secondary); }
+
+/* --- Edit Page Styles --- */
+.edit-container {
+    max-width: 500px;
+    margin: 4rem auto;
+    background-color: var(--card-color);
+    padding: 2rem 2.5rem;
+    border-radius: 8px;
+}
+.edit-form label { display: block; margin-bottom: 0.5rem; color: var(--font-color-secondary); }
+.edit-form input { width: 100%; box-sizing: border-box; }
+.edit-actions { display: flex; justify-content: space-between; margin-top: 1.5rem; }
